@@ -1,0 +1,2229 @@
+/* --- RESET & BASE STYLES --- */
+
+:root {
+   --neon-purple: #d500f9;
+   --neon-blue: #00e5ff;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #050505; /* Deep dark background */
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- UTILITIES --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+
+/* --- NAVIGATION --- */
+nav {
+    /* 1. Reset the container so the P Logo stays at the top */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 40px; /* Adjust padding to fit  logo placement */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Aligns logo to top */
+    z-index: 50;
+    pointer-events: none; /* Lets clicks pass through the empty space around logo */
+    
+}
+
+/* Ensure the logo can still be clicked/hovered */
+/* NEON P LOGO */
+.logo-box {
+    width: 40px;
+    height: 40px;
+    
+    /* 1. Dark background to make neon pop */
+    background: rgba(10, 10, 10, 0.8);
+    
+    /* 2. Neon Border & Glow */
+    color: transparent;
+    
+
+    filter: drop-shadow(0 0 5px var(--neon-purple)); /* Glow inside the box */
+        
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 3. The Letter 'IM' Styling */
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.4rem;
+    
+    /* 4. Text Glow */
+       /* Deep Purple aura */
+        
+}
+
+/*  NEON STATUS DOT */
+.logo-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #199420; /* Purple */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #a855f7; /* Purple Glow */
+    border: 2px solid #000; /* Dark border to separate from box */
+    z-index: 10;
+}
+
+
+/* 3. The Floating Oval Panel */
+.nav-links {
+    /* --- Default State: CENTERED (Floating mode) --- */
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* Centered */
+    z-index: 1000;
+    justify-content: center;
+    
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    
+    /* Glass Effect */
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px;
+    border-radius: 1000px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px -10px rgba(101, 100, 100, 0.5);
+    pointer-events: auto;
+    
+    /* SMOOTH ANIMATION for moving between Center and Right */
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy effect */
+}
+
+/* This class moves the panel to the top right */
+.nav-links.nav-corner {
+    top: 24px;
+    left: auto; /* Ignore the centering left: 50% */
+    right: 40px; /* Pin to the right side */
+    transform: translateX(0); /* Remove the centering transform */
+    
+    background: transparent; /* Optional: Make it cleaner when at home */
+    border-color: transparent; /* Optional: Remove border when at home */
+    box-shadow: none; /* Remove shadow */
+    backdrop-filter: none;
+}
+
+/* 2. The Individual Links (Buttons) */
+.nav-links a {
+    position: relative;
+    padding: 10px 24px;
+    border-radius: 999px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap; /* Stops text from wrapping/squishing */
+    line-height: 1; /* Enforces vertical center */
+    height: 40px;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* 3. HOVER EFFECT */
+.nav-links a:hover {
+    color: white; /* Text turns white */
+    background: linear-gradient(
+        180deg, 
+        rgba(30, 27, 75, 0.2) 0%, 
+        #d500f9 100%
+    ); /* Dark to neon purple background */
+    
+    border-color: rgba(139, 92, 246, 0.3); /* Light Purple Border */
+    
+    box-shadow: 
+        0 0 15px #d8b4fe,
+        0 0 30px #a855f7,
+        inset 0 0 10px #a855f7;
+}
+
+/* 4. The "Glow" Spot at the bottom (Like the reference image) */
+.nav-links a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20px;
+    background: #8b5cf6; /* Purple Light */
+    filter: blur(15px); /* Makes it look like a glowing light */
+    opacity: 0.6;
+    pointer-events: none;
+}
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 20px;
+    background: #8b5cf6;
+    filter: blur(15px);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* 5. Icon Animation on Hover */
+.nav-links a:hover i {
+    color: #a78bfa; /* Icon turns light purple */
+    transform: scale(1.1); /* Icon grows slightly */
+    transition: transform 0.2s;
+}
+
+.nav-links a:hover { color: white; }
+
+/* 1. CYBER TOGGLE BUTTON STYLES */
+.cyber-toggle {
+    /* Hidden on Desktop by default */
+    display: none; 
+    
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 2000;
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid rgba(213, 0, 249, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    
+    backdrop-filter: blur(10px);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* The Lines */
+.cyber-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.cyber-toggle .mid { width: 16px; align-self: flex-end; margin-right: 13px; }
+.cyber-toggle .bot { width: 10px; align-self: flex-end; margin-right: 13px; }
+
+/* HOVER EFFECT */
+.cyber-toggle:hover {
+    border-color: #d500f9;
+    box-shadow: 0 0 15px #d500f9;
+    transform: scale(1.05);
+}
+
+/* ACTIVE STATE (Mechanical Spin) */
+.cyber-toggle.active {
+    transform: rotate(180deg);
+    background: rgba(213, 0, 249, 0.15);
+    border-color: #d500f9;
+}
+.cyber-toggle.active .top { transform: translateY(8px) rotate(45deg); width: 24px; }
+.cyber-toggle.active .mid { opacity: 0; transform: translateX(-20px); }
+.cyber-toggle.active .bot { transform: translateY(-8px) rotate(-45deg); width: 24px; margin-right: 0; }
+
+
+/* =========================================
+   2. MOBILE RESPONSIVENESS
+   ========================================= */
+
+/* 1. FORCE BUTTON TO BE CLICKABLE */
+    /* 1. FORCE BUTTON TO BE CLICKABLE */
+    .cyber-toggle {
+        pointer-events: auto !important;
+        z-index: 99999 !important;
+        cursor: pointer !important;
+        display: none !important;
+    }
+
+    /* 2. SHOW BUTTON ONLY ON MOBILE */
+    @media (max-width: 768px) {
+        .cyber-toggle {
+            display: flex !important;
+        }
+
+        /* 3. TRANSPARENT iPHONE DRAWER */
+        .nav-links {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            left: auto !important;
+            
+            /* iPhone Drawer Dimensions */
+            width: 80% !important; 
+            max-width: 320px !important;
+            height: 100vh !important;
+            
+            /* --- THE CHANGE: TRANSPARENT GLASS --- */
+            background: rgba(20, 20, 20, 0.3) !important; /* Low opacity = Transparent */
+            backdrop-filter: blur(20px) !important; /* Strong blur keeps text readable */
+            -webkit-backdrop-filter: blur(20px) !important;
+            
+            /* Border and Shadow */
+            border-top-left-radius: 40px !important;
+            border-bottom-left-radius: 40px !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.15) !important; /* Glass Edge */
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5) !important;
+            z-index: 99990 !important;
+            
+            /* Layout */
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 25px !important;
+            
+            /* ANIMATION */
+            transform: translateX(110%) !important;
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1) !important;
+            
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        /* 4. THE OPEN STATE */
+        .nav-links.mobile-open {
+            transform: translateX(0) !important;
+        }
+
+        /* 5. STAGGERED LINK ANIMATION */
+        .nav-links a {
+            opacity: 0 !important;
+            transform: translateX(30px) !important;
+            transition: all 0.4s ease-out !important;
+            
+            font-size: 1.2rem !important;
+            color: #fff !important;
+            padding: 15px 0 !important;
+            width: 80% !important;
+            text-align: center !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1) !important; /* Lighter lines for glass */
+            border-radius: 0 !important;
+            background: transparent !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important; /* Shadow helps read text on glass */
+        }
+
+        .nav-links.mobile-open a {
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+
+        /* Stagger Delays */
+        .nav-links.mobile-open a:nth-child(1) { transition-delay: 0.1s !important; }
+        .nav-links.mobile-open a:nth-child(2) { transition-delay: 0.2s !important; }
+        .nav-links.mobile-open a:nth-child(3) { transition-delay: 0.3s !important; }
+        .nav-links.mobile-open a:nth-child(4) { transition-delay: 0.4s !important; }
+        .nav-links.mobile-open a:nth-child(5) { transition-delay: 0.5s !important; }
+        .nav-links.mobile-open a:nth-child(6) { transition-delay: 0.6s !important; }
+
+        /* Active State */
+        .nav-links a.active {
+            color: var(--neon-purple) !important;
+            border-bottom: 1px solid var(--neon-purple) !important;
+        }
+    }
+/* --- HERO SECTION --- */
+.hero {
+    margin-top: 100px;
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 8rem;
+    align-items: center;
+    min-height: 80vh;
+    padding-top: 5rem;
+}
+
+/* Left Column */
+.hero-text h1 {
+    font-size: 5rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.hero-text h1 span { color: #9ca3af; }
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* Dynamic Title (Matrix Effect) Styles */
+.dynamic-title {
+    
+    /* 2. Create the Purple Border (Stroke) */
+    -webkit-text-stroke: 2px var(--neon-purple); /* Adjust thickness (1px or 2px) */
+    
+    /* 3. Add the Glow (Optional, but recommended for neon look) */
+    filter: drop-shadow(0 0 20px var(--neon-purple));
+    
+    font-weight: bold;
+    text-transform: uppercase;
+    height: 1.5em;  /* Neon Green */
+    font-weight: 500; 
+    margin-bottom: 1rem; 
+    font-size: 1.2rem;  /* Monospace for hacker look */
+    display: flex;
+    align-items: center;
+}
+.hacker-text {
+    display: inline-block; /* Required for movement */
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple);
+    
+    opacity: 0;
+    transform: translateY(-30px); /* Start position: Top */
+    
+    transition: all 0.5s ease-out; /* Smooth movement */
+}
+
+/* Active State: Visible and in the CENTER (0px) */
+.hacker-text.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Exit State: Invisible and dropping BELOW (30px) */
+.hacker-text.exit {
+    opacity: 0;
+    transform: translateY(30px); /* End position: Bottom */
+}
+
+.description {
+    color: #9ca3af;
+    font-size: 1.1rem;
+    max-width: 450px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 999px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-decoration: none; /* Removes the underline */
+}
+
+.btn-primary {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Border (The edge of the glass) */
+    border: 1px solid #00e5ff;
+    background-color: #000000;
+    color: white;
+}
+.btn-primary:hover { background-color: #00e5ff; 
+    
+    /* 2. Text Color (Black is easier to read on bright blue) */
+    color: #000; 
+    
+    /* 3. The Neon Glow */
+    box-shadow: 0 0 15px #00e5ff;
+
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid #374151;
+}
+.btn-outline:hover {box-shadow: 
+        0 0 15px #d8b4fe,
+        0 0 30px #a855f7,
+        inset 0 0 10px #a855f7;}
+
+
+/* Social Icons Container */
+.socials {
+    display: flex;
+    gap: 16px;
+}
+
+/* Base Icon Style */
+.social-icon {
+    width: 44px; /* Slightly bigger for this effect */
+    height: 44px;
+    border-radius: 50%;
+    
+    /* Default dark style */
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #9ca3af;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    
+    /* Smooth transition for the transform and colors */
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    position: relative;
+    z-index: 1;
+}
+
+/* HOVER EFFECT: 360 Flip + Neon Glow */
+.social-icon:hover {
+    color: #ffffff; /* Icon turns pure white */
+    border-color: #a78bfa; /* Light Purple Border */
+    background: rgba(139, 92, 246, 0.2); /* Purple Glass Background */
+    
+    /* The 360 Rotate Animation */
+    transform: rotateY(360deg) scale(1.1);
+    
+    /* Intense Neon Glow Shadow */
+    box-shadow: 
+        0 0 20px rgba(139, 92, 246, 0.4), /* Outer Purple Glow */
+        inset 0 0 10px rgba(139, 92, 246, 0.2); /* Inner Glow */
+}
+
+/* Optional: Add a small delay to the icon inside so it trails slightly */
+.social-icon i {
+    transition: transform 0.5s ease;
+}
+
+.social-icon:hover i {
+    /* Ensures the icon stays crisp during rotation */
+    transform: scale(1.1);
+}
+/* --- RIGHT SIDE IMAGE AREA --- */
+.hero-image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 500px;
+    width: 100%;
+}
+
+.main-circle {
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 1px solid #374151;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    background-color: #111827;
+}
+
+.main-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+    /* ADD THIS LINE: It forces the image to start from the top edge */
+    object-position: top center; 
+    
+    opacity: 1;
+}
+
+/* Glowing background blur */
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(88,28,135,0.3) 0%, rgba(30,58,138,0.2) 50%, transparent 70%);
+    filter: blur(60px);
+    z-index: 0;
+    border-radius: 50%;
+}
+
+/* Floating Icons */
+.floating-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 20;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Specific Icon Colors & Positions */
+.icon-globe { top: 40px; left: 20px; color: #4ade80; background: rgba(20, 83, 45, 0.4); border-color: #14532d; animation-delay: 0s; }
+.icon-sparkles { top: 0px; right: 80px; color: #c084fc; background: rgba(88, 28, 135, 0.4); border-color: #581c87; animation-delay: 1s; }
+.icon-code { top: 180px; right: -20px; color: #60a5fa; background: rgba(30, 58, 138, 0.4); border-color: #1e3a8a; animation-delay: 2s; }
+.icon-zap { bottom: 100px; left: -10px; color: #facc15; background: rgba(113, 63, 18, 0.4); border-color: #713f12; animation-delay: 1.5s; }
+
+/* Available Badge (Bottom Right) */
+.work-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 20px;
+    background: #1a1a1a;
+    border: 1px solid #374151;
+    padding: 8px 16px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 25;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Green Dot Pulse Animation */
+.dot-container { position: relative; width: 10px; height: 10px; }
+.dot-ping {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background-color: #4ade80;
+    opacity: 0.75;
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.dot-solid {
+    position: relative;
+    display: block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background-color: #22c55e;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+    .hero-text h1 { font-size: 3.5rem; }
+    .nav-links { display: none; } 
+    .buttons, .socials { justify-content: center; }
+    .description { margin: 0 auto 2rem auto; }
+    .hacker-text { margin-left:140px;}
+    .hero-image-container { height: 400px; }
+    .main-circle { width: 350px; height: 350px; }
+    .floating-icon { width: 40px; height: 40px; }
+    .icon-code { right: 10px; }
+}
+
+
+/* --- PROJECTS SECTION STYLES --- */
+/* Smooth Scrolling for the whole page */
+html {
+    scroll-behavior: smooth;
+}
+
+.projects-section {
+    padding-top: 6rem; /* Space for navbar when scrolling */
+    min-height: 100vh;
+}
+
+.projects-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.projects-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.text-gradient {
+    color: transparent;
+    
+    /* 2. Create the Purple Border (Stroke) */
+    -webkit-text-stroke: 2px var(--neon-purple); /* Adjust thickness (1px or 2px) */
+    
+    /* 3. Add the Glow (Optional, but recommended for neon look) */
+    filter: drop-shadow(0 0 5px var(--neon-purple));
+    
+    font-weight: bold;
+    text-transform: uppercase;
+        
+}
+
+.projects-header p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+/* Filter Buttons */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 24px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: #8b5cf6;
+    color: white;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+}
+
+/* Grid Layout */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding-bottom: 6rem;
+    perspective: 1000px; /* For 3D Tilt */
+}
+
+/* Card Style */
+.project-card {
+    background: #0a0a0a;
+    border: 1px solid #1f2937;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.1s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    position: relative;
+    opacity: 1;
+}
+
+/* Card Image */
+.card-image {
+    width: 100%;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .card-image img {
+    transform: scale(1.1);
+}
+
+/* Overlay */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(3px);
+}
+
+.project-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.icon-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1f2937;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.icon-link:hover {
+    background: #8b5cf6;
+    transform: scale(1.1);
+}
+
+/* Content */
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-tag {
+    font-size: 0.8rem;
+    color: #4ade80;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.card-content p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-stack span {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    color: #d1d5db;
+}
+
+.hide-card {
+    display: none;
+}
+
+/* --- NEW ANIMATIONS --- */
+
+
+/* 1. Scroll Entrance Animation */
+.project-card {
+    /* CHANGE opacity from 0 to 1 so they are always visible */
+    opacity: 1; 
+    transform: translateY(0); /* Remove the 30px offset */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* You can keep this, but it won't be needed if opacity is already 1 */
+.project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 2. Neon Border Flow Animation */
+@keyframes borderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Update the hover state to use this animation */
+.project-card:hover {
+    /* Create a gradient border that moves */
+    border: double 1px transparent;
+    border-radius: 20px;
+    background-image: linear-gradient(#0a0a0a, #0a0a0a), 
+                      linear-gradient(90deg, #8b5cf6, #ec4899, #3b82f6);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    background-size: 200% 200%;
+    animation: borderFlow 3s ease infinite;
+    
+    /* Lift effect */
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.3);
+}
+
+/* 3. Button Slide-Up Animation */
+.card-overlay .icon-link {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .card-overlay .icon-link {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Stagger the buttons (first icon comes fast, second a bit later) */
+.project-card:hover .card-overlay .icon-link:nth-child(1) { transition-delay: 0.1s; }
+.project-card:hover .card-overlay .icon-link:nth-child(2) { transition-delay: 0.2s; }
+
+
+/* --- ACTIVE LINK STYLE (Keeps the button colored) --- */
+.nav-links a.active {
+    color: white;
+    background: linear-gradient(
+        180deg, 
+        rgba(30, 27, 75, 0.2) 0%, 
+         #d500f9 100%
+    );
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.2), 
+        0 0 0 1px rgba(139, 92, 246, 0.1), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+
+
+
+
+/* --- ABOUT SECTION --- */
+.about-section {
+    padding: 8rem 0;
+    position: relative;
+    /* subtle background separation */
+    background: linear-gradient(to bottom, #050505 0%, #0a0a0a 100%); 
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split 50/50 */
+    gap: 4rem;
+    align-items: center;
+}
+
+/* 1. Left Side: Image Styling */
+.about-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* 1. Base State: Hidden and Small */
+.about-image-frame {
+    width: 350px;
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 20px 20px 0px rgba(30, 30, 30, 0.5);
+    position: relative;
+    
+    /* Default: Invisible and Small */
+    opacity: 0; 
+    transform: scale(0.5);
+    
+    /* Smooth transition for hover effects only */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+/* 2. Active State: Triggers the Animation */
+.about-image-frame.zoom-active {
+    /* When this class is added, the animation starts from 0% */
+    animation: zoomIn 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Hover Effect (Only works when visible) */
+.about-image-frame:hover {
+    /* We use !important to ensure hover works after animation finishes */
+    transform: translateY(-5px) scale(1) !important; 
+}
+
+.about-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The Animation */
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.about-image-frame:hover {
+    transform: translateY(-5px);
+}
+
+.about-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- THE ZOOM ANIMATION KEYFRAMES --- */
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.1); /* Starts at 10% size (looks far away) */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1); /* Ends at 100% size (normal) */
+    }
+}
+
+.about-image-frame:hover {
+    transform: translateY(-5px);
+}
+
+.about-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating Experience Badge */
+.experience-badge {
+    
+    position: absolute;
+    border: 2px solid var(--neon-purple);
+    bottom: -20px;
+    right: 20px;
+    background: #000000;
+    padding: 15px 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.exp-number {
+    font-size: 2rem;
+    font-weight: 800;/
+}
+
+.exp-text {
+    font-size: 0.85rem;
+    color: #d1d5db;
+    line-height: 1.2;
+}
+
+/* 2. Right Side: Text Styling */
+.section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.about-subtitle {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.about-text {
+    color: #9ca3af;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.about-text strong {
+    color: #a78bfa; /* Highlight keywords */
+}
+
+/* Stats Row */
+.about-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 3. Resume Button (Special Style) */
+.btn-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 36px;
+    background:linear-gradient(
+        180deg, 
+        rgba(30, 27, 75, 0.2) 0%, 
+        rgba(124, 58, 237, 0.2) 100%
+    ); /* Purple Gradient */
+    box-shadow: 
+        0 0 15px #d8b4fe,
+        0 0 30px #a855f7,
+        inset 0 0 10px #a855f7;
+    
+    color: white;
+    text-decoration: none;
+    border-radius: 99px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.btn-resume:hover {
+    box-shadow: 
+        0 0 15px #d8b4fe,
+        0 0 30px #a855f7,
+        inset 0 0 10px #a855f7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .about-container {
+        grid-template-columns: 1fr; /* Stack vertically on mobile */
+        text-align: center;
+        gap: 3rem;
+    }
+    
+    .about-image-wrapper {
+        justify-content: center;
+    }
+    
+    .experience-badge {
+        right: 50%;
+        transform: translateX(50%); /* Center badge on mobile */
+    }
+    
+    .about-stats {
+        justify-content: center;
+    }
+}
+/* --- SKILLS SECTION --- */
+.skills-section {
+    padding: 8rem 0;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Grid Pattern for texture */
+.skills-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+    pointer-events: none;
+}
+
+.skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* THE BENTO GRID LAYOUT */
+.skills-grid {
+    display: grid;
+    /* This creates 3 equal columns that stack on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 24px;
+    margin-top: 4rem;
+}
+
+/* THE CATEGORY BOX (The Big Card) */
+.skill-category {
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    
+    /* Animation Setup */
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* This creates the "Spotlight" glow effect */
+.skill-category::before {
+    content: '';
+    position: absolute;
+    top: var(--y, -50%);
+    left: var(--x, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15), transparent 60%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.skill-category:hover::before {
+    opacity: 1;
+}
+
+/* Title Styling */
+.category-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.category-title i {
+    color: #a78bfa;
+    background: rgba(139, 92, 246, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* THE TAGS WRAPPER */
+.skill-cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+/* THE INDIVIDUAL SKILL PILL */
+.skill-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    
+    /* Prevent text wrapping issues */
+    white-space: nowrap; 
+}
+
+.skill-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.skill-card i {
+    width: 16px;
+    height: 16px;
+}
+
+/* --- THE APPEAR ANIMATION --- */
+/* The JS will add this class when you scroll down */
+.skill-category.visible {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ---  PROJECTS SECTION --- */
+.projects-section {
+    padding: 100px 0;
+    background: #030303; /* Deepest black */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background glow behind the section */
+.projects-bg-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* FILTER BUTTONS (Apple Style) */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9ca3af;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.filter-btn.active {
+    background: #fff;
+    color: black;
+    border-color: #fff;
+    font-weight: 600;
+}
+
+/* GRID */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 30px;
+}
+
+/* --- THE SPOTLIGHT CARD --- */
+.project-card {
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Default faint border */
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+    
+    /* For the Spotlight Effect (See JS below) */
+    --x: 50%;
+    --y: 50%;
+}
+
+/* The "Glow" follows the mouse */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 1; /* Glows on top of background but below text */
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* IMAGE AREA */
+.project-image {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-image img,
+.project-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.project-card:hover .project-image img,
+.project-card:hover .project-image video {
+    transform: scale(1.08);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+}
+
+/* CONTENT AREA */
+.project-content {
+    padding: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.project-type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #a78bfa; /* Purple accent */
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    gap: 12px;
+}
+
+.project-links a {
+    color: #9ca3af;
+    transition: color 0.2s;
+}
+
+.project-links a:hover {
+    color: white;
+}
+
+.project-title {
+    font-size: 1.4rem;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.project-desc {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* TECH BADGES */
+.tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    color: #d1d5db;
+    transition: all 0.2s;
+}
+
+.tech-pill i {
+    font-size: 1rem;
+}
+
+.tech-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- NEWS FEED SECTION (REFERENCE STYLE) --- */
+.updates-section {
+    padding: 6rem 0;
+    background: #050505;
+    /* The Tech Grid Background */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.updates-section .container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+/* HEADER */
+.section-header { margin-bottom: 40px; }
+.sub-heading { color: #a78bfa; font-family: monospace; font-size: 0.9rem; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+.heading { font-size: 3rem; color: white; font-weight: 700; margin: 0; }
+
+/* THE MAIN CARD */
+.news-showcase {
+    display: flex;
+    background: rgba(20, 20, 25, 0.85); /* Dark Glass */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    min-height: 500px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* LEFT SIDE (Image) */
+.news-visual {
+    width: 45%;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.news-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* RIGHT SIDE (Details) */
+.news-details {
+    width: 55%;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* TYPOGRAPHY */
+.news-title {
+    font-size: 2rem;
+    color: #fff;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+}
+
+.news-desc {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* INFO TABLE */
+.info-label {
+    color: #a78bfa; /* Purple Accent */
+    font-family: monospace;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.info-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+}
+
+.info-list .label { color: #fff; font-weight: 600; }
+.info-list .value { color: #888; text-align: right; }
+
+/* FOOTER */
+.news-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+/* BUTTONS */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn-action {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+    opacity: 0.7;
+    padding: 8px 0;
+}
+
+/* ARROWS */
+.nav-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-arrow:hover {
+    background: #a78bfa;
+    border-color: #a78bfa;
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .news-showcase { flex-direction: column; }
+    .news-visual { width: 100%; height: 250px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .news-details { width: 100%; padding: 30px; }
+    .news-title { font-size: 1.6rem; }
+}
+
+.updates-section button {
+  --neon-purple: #d500f9;
+
+  /* Apply the Neon Styles */
+  background: transparent;
+  border: 2px solid var(--neon-purple);
+  color: var(--neon-purple);
+  padding: 10px 25px; /* You might want this slightly smaller for an update card */
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  
+  /* The Glow */
+  box-shadow: 0 0 5px var(--neon-purple);
+  text-shadow: 0 0 5px var(--neon-purple);
+}
+
+/* Hover Effect for the Updates Button */
+
+.updates-section button:hover {
+  background: var(--neon-purple);
+  color: #ffffff;
+  box-shadow: 
+    0 0 10px var(--neon-purple), 
+    0 0 20px var(--neon-purple);
+  transform: translateY(-2px);
+  text-shadow: none;
+}
+
+/* =========================================
+   MASSIVE SPLIT-SCREEN CONTACT
+   ========================================= */
+
+/* 1. Main Container */
+.cyber-split-contact {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #050505;
+    overflow: hidden;
+    position: relative;
+    margin-top: 40px;
+}
+
+/* 2. LEFT SIDE (Visuals) */
+.split-visual {
+    width: 40%;
+    position: relative;
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    border-right: 1px solid rgba(213, 0, 249, 0.2);
+    overflow: hidden;
+}
+
+/* Background Texture */
+.split-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        linear-gradient(45deg, rgba(213,0,249,0.1) 0%, transparent 100%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 50px);
+    z-index: 1;
+}
+
+.cyber-btn {
+    position: relative;
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 1px solid var(--neon-purple);
+    color: var(--neon-purple);
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.cyber-btn:hover {
+    background: rgba(213, 0, 249, 0.1);
+    box-shadow: 0 0 30px rgba(213, 0, 249, 0.4);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+/* Vertical Text */
+.vertical-text {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: center;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
+    letter-spacing: 20px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Foreground Text */
+.big-status {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.big-status h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(213, 0, 249, 0.5);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1px solid var(--neon-purple);
+    color: var(--neon-purple);
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 50px;
+    background: rgba(213, 0, 249, 0.1);
+}
+
+
+/* 3. RIGHT SIDE (Form) */
+.split-form {
+    width: 60%;
+    padding: 80px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #020202;
+    position: relative;
+}
+
+.form-header h3 {
+    font-size: 1.5rem;
+    color: var(--neon-purple);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.form-header p {
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 50px;
+}
+
+/* 4. WIDE INPUTS */
+.form-row { margin-bottom: 40px; }
+
+.input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrap input,
+.input-wrap textarea {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 1.2rem;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-wrap textarea {
+    height: 60px;
+    resize: none;
+}
+
+/* Floating Label Logic */
+.input-wrap label {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* When active or filled */
+.input-wrap input:focus ~ label,
+.input-wrap input:not(:placeholder-shown) ~ label,
+.input-wrap textarea:focus ~ label,
+.input-wrap textarea:not(:placeholder-shown) ~ label {
+    top: -20px;
+    font-size: 0.8rem;
+    color: var(--neon-purple);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Animated Line */
+.line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--neon-purple);
+    transition: width 0.4s;
+}
+
+.input-wrap input:focus ~ .line,
+.input-wrap textarea:focus ~ .line {
+    width: 100%;
+    box-shadow: 0 0 15px var(--neon-purple);
+}
+
+/* 5. FOOTER & BUTTON */
+.big-btn {
+    margin-top: 20px;
+    height: 60px; /* Bigger click area */
+    font-size: 1.1rem;
+}
+
+.form-footer {
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-family: monospace;
+}
+
+/* 6. MOBILE RESPONSIVENESS */
+@media (max-width: 900px) {
+    .cyber-split-contact {
+        flex-direction: column;
+        height: auto;
+    }
+    .split-visual {
+        width: 100%;
+        height: 300px;
+        padding: 40px;
+    }
+    .vertical-text { display: none; }
+    .big-status h1 { font-size: 3rem; }
+    
+    .split-form {
+        width: 100%;
+        padding: 50px 30px;
+    }
+}
+
+/* =========================================
+   VERTICAL NEON TYPOGRAPHY (FIXED)
+   ========================================= */
+
+.split-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #000; /* Deep black background */
+}
+
+/* 1. Rotate the whole block -90 degrees */
+.vertical-title-wrap {
+    transform: rotate(-90deg);
+    /* This ensures the text stays centered after rotation */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Massive Text Container */
+.huge-text {
+    font-size: 10rem; /* Large size */
+    font-weight: 1000;
+    font-family: 'Arial Black', sans-serif; /* Thickest possible font */
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 0.85; /* Tight spacing between lines */
+    
+    display: flex;
+    flex-direction: column; /* Stacks lines vertically (which becomes horizontal after rotation) */
+    align-items: flex-start; /* Aligns text to the "top" (left) */
+    gap: 20px;
+}
+
+/* 3. "HELLO" - The Hollow Neon Style */
+.outline-text {
+    color: black; /* No fill */
+    opacity: 10; /* Slight transparency for that glass look */
+    letter-spacing: 20px;
+    
+}
+
+/* 4. "LET'S BUILD" - The Solid Style */
+.solid-text {
+    color: #fff; /* Solid White */
+    text-shadow: 0 0 40px rgba(213, 0, 249, 0.6); /* Strong Purple Glow */
+    letter-spacing: 5px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .vertical-title-wrap {
+        transform: rotate(0deg); /* No rotation on mobile */
+    }
+    .huge-text {
+        font-size: 4rem;
+        line-height: 1;
+    }
+}
+
+/* =========================================
+   NUCLEAR FIX: FORCE BADGE TO TOP-LEFT
+   ========================================= */
+
+.split-visual .bottom-badge {
+    /* 1. CUT THE ANCHOR TO THE BOTTOM */
+    bottom: auto !important; 
+    right: auto !important;
+    
+    /* 2. LOCK TO TOP-LEFT */
+    position: absolute !important;
+    top: 30px !important;
+    left: 30px !important;
+    
+    /* 3. VISUAL STYLE (Glass Pill) */
+    background: transparent !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    padding: 9px 20px !important;
+    border-radius: 50px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    
+    /* 4. TEXT STYLE */
+    color: #fff !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px !important;
+    z-index: 999 !important; /* Force it on top of everything */
+}
+
+/* Make the green dot glow */
+.ping-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #d500f9 !important;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #d500f9 !important;
+    animation: ping 1.5s infinite;
+}
+
+@media (max-width: 768px) {
+    .split-visual .bottom-badge {
+        /* 1. Tighten Position */
+        top: 1px !important;
+        left: 10px !important;
+        right: auto !important;
+        bottom: auto !important;
+        
+        /* 2. Scale Down Size */
+        padding: 6px 12px !important;
+        font-size: 0.55rem !important;
+        border-radius: 15px !important;
+        
+        /* 3. Ensure it stays on one line */
+        white-space: nowrap !important;
+        max-width: fit-content !important;
+    }
+
+    /* Resize the green dot for mobile */
+    .ping-dot {
+        width: 6px !important;
+        height: 6px !important;
+        margin-right: 5px !important;
+    }
+}
+
+/* =========================================
+   1. HELLO: VERTICAL "UPWARD" ROUTE
+   ========================================= */
+.outline-text {
+    color: transparent; /* Transparent center */
+    
+    /* 1. The Neon Stroke */
+    -webkit-text-stroke: 2px rgba(213, 0, 249, 0.5); /* Base purple stroke */
+    
+    /* 2. THE GLOW (Magic happens here) */
+    /* Layer 1: Tight glow, Layer 2: Wide ambient glow */
+    filter: drop-shadow(0 0 2px #d500f9) 
+            drop-shadow(0 0 15px rgba(213, 0, 249, 0.8));
+    
+    /* 3. The Moving Beam */
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        transparent 30%,
+        #fff 45%,               /* Super Bright White Core */
+        #d500f9 50%,            /* Purple Edge */
+        transparent 55%,
+        transparent 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    
+    /* Animation */
+    animation: beam-up 2.5s linear infinite;
+    
+    /* Ensure it sits nicely */
+    position: relative;
+    z-index: 2;
+}
+
+/* Moving the beam from Bottom to Top */
+@keyframes beam-up {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* =========================================
+   2. LET'S BUILD: ONE-BY-ONE GLITCH
+   ========================================= */
+
+.solid-text-container {
+    display: flex;
+    flex-direction: column; /* Stack words vertically */
+    align-items: flex-start;
+    gap: 0;
+}
+
+.glitch-word {
+    color: #fff;
+    position: relative;
+    display: inline-block;
+    font-size: 8rem; /* Match parent size */
+    line-height: 0.85;
+    text-shadow: 0 0 20px rgba(213, 0, 249, 0.4);
+}
+
+/* --- WORD 1: "LET'S" (Glitches Fast) --- */
+.word-1 {
+    animation: glitch-snap 3s infinite;
+}
+.word-1::before, .word-1::after {
+    content: "LET'S";
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; overflow: hidden;
+}
+.word-1::before {
+    color: #00ffff; z-index: -1; 
+    animation: glitch-layer-1 2.5s infinite reverse;
+}
+.word-1::after {
+    color: #ff003c; z-index: -2; 
+    animation: glitch-layer-2 3s infinite;
+}
+
+/* --- WORD 2: "BUILD" (Glitches Slower / Delayed) --- */
+.word-2 {
+    animation: glitch-snap 4s infinite 0.02s; /* 0.5s Delay */
+}
+.word-2::before, .word-2::after {
+    content: "BUILD";
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; overflow: hidden;
+}
+.word-2::before {
+    color: #00ff00; /* Green Glitch for BUILD */
+    z-index: -1; 
+    animation: glitch-layer-1 3s infinite reverse 0.5s;
+}
+.word-2::after {
+    color: #d500f9; /* Purple Glitch for BUILD */
+    z-index: -2; 
+    animation: glitch-layer-2 3.5s infinite 0.5s;
+}
+
+/* --- GLITCH KEYFRAMES --- */
+
+/* Text Jumps */
+@keyframes glitch-snap {
+    0%, 20% { transform: translate(0); }
+    92% { transform: translate(2px, -2px); }
+    94% { transform: translate(-2px, 2px); }
+    96% { transform: translate(1px, 0); }
+    100% { transform: translate(0); }
+}
+
+/* Layer Jumps (Clip Path) */
+@keyframes glitch-layer-1 {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+    20% { clip-path: inset(80% 0 10% 0); transform: translate(2px, -2px); }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+    60% { clip-path: inset(10% 0 85% 0); transform: translate(2px, -1px); }
+    80% { clip-path: inset(60% 0 20% 0); transform: translate(-1px, 1px); }
+    100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+@keyframes glitch-layer-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+    20% { clip-path: inset(70% 0 20% 0); transform: translate(-2px, 2px); }
+    40% { clip-path: inset(20% 0 50% 0); transform: translate(2px, 1px); }
+    60% { clip-path: inset(50% 0 10% 0); transform: translate(-1px, -1px); }
+    80% { clip-path: inset(5% 0 80% 0); transform: translate(1px, 2px); }
+    100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+
+
